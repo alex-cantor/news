@@ -8,18 +8,17 @@ server:
 
 document:
   head: |
-    <meta name="description" content="Cybersecurity news, refreshed about every 15 minutes.">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
 
 branding:
-  app-name: News
+  app-name: Alex's Hand-Picked News Feed
   logo-text: Alex Cantor # build.py links this to acantor.me
   favicon-url: /assets/logo.png
   app-background-color: "#161925"
   custom-footer: |
-    <p>Updated <span data-dynamic-relative-time="${BUILD_TIME}"></span> ago &middot; <a href="https://acantor.me">acantor.me</a> &middot; Powered by <a href="https://github.com/glanceapp/glance" target="_blank" rel="noreferrer">Glance</a></p>
+    <p>Updated <span data-dynamic-relative-time="${BUILD_TIME}"></span> ago &middot; <a href="https://acantor.me">acantor.me</a> &middot; <a href="/sources">Sources</a> &middot; Powered by <a href="https://github.com/glanceapp/glance" target="_blank" rel="noreferrer">Glance</a></p>
 
 theme:
   background-color: 228 25 12
@@ -31,7 +30,7 @@ theme:
   disable-picker: true # the picker needs a live server
 
 pages:
-  - name: News
+  - name: Alex's Hand-Picked News Feed
     slug: news
     columns:
       - size: small
@@ -239,3 +238,112 @@ pages:
                     url: https://www.securityweek.com/ot-security-guidance-nist-drafts-updated-guide-cisa-fbi-advise-on-ics-integrators/
                   - title: "Saved: Rockwell, utility improves cyber OT"
                     url: https://www.rockwellautomation.com/en-us/company/news/case-studies/utility-improves-cyber-ot.html
+
+  # Full list of what the feed uses. Update it when you change a feed above; build.py warns if one is missing.
+  - name: Sources
+    slug: sources
+    width: slim
+    columns:
+      - size: full
+        widgets:
+          - type: html
+            source: |
+              <p class="widget-content-frame padding-widget suggest">If you have an idea of something else, email me at <a class="color-primary" href="mailto:amcantor@umd.edu">amcantor@umd.edu</a></p>
+
+          - type: bookmarks
+            title: Everything used
+            groups:
+              - title: Headlines
+                links:
+                  - title: BleepingComputer
+                    url: https://www.bleepingcomputer.com/
+                  - title: The Hacker News
+                    url: https://thehackernews.com/
+                  - title: SecurityWeek
+                    url: https://www.securityweek.com/
+                  - title: Dark Reading
+                    url: https://www.darkreading.com/
+                  - title: CyberScoop
+                    url: https://cyberscoop.com/
+                  - title: The Register
+                    url: https://www.theregister.com/security/
+                  - title: Krebs on Security
+                    url: https://krebsonsecurity.com/
+              - title: Research
+                links:
+                  - title: Project Zero
+                    url: https://projectzero.google/
+                  - title: Trend Micro
+                    url: https://www.trendmicro.com/en_us/research.html
+                  - title: Cisco Talos
+                    url: https://blog.talosintelligence.com/
+                  - title: Unit 42
+                    url: https://unit42.paloaltonetworks.com/
+                  - title: Google Threat Intelligence
+                    url: https://cloud.google.com/blog/topics/threat-intelligence
+                  - title: PortSwigger Research
+                    url: https://portswigger.net/research
+                  - title: watchTowr Labs
+                    url: https://labs.watchtowr.com/
+              - title: Blogs and tech press
+                links:
+                  - title: Security Affairs
+                    url: https://securityaffairs.com/
+                  - title: Graham Cluley
+                    url: https://grahamcluley.com/
+                  - title: ZDNET Security
+                    url: https://www.zdnet.com/topic/security/
+                  - title: Gizmodo Security
+                    url: https://gizmodo.com/tag/security
+                  - title: Schneier on Security
+                    url: https://www.schneier.com/
+              - title: OT
+                links:
+                  - title: Industrial Cyber
+                    url: https://industrialcyber.co/
+                  - title: SecurityWeek ICS/OT
+                    url: https://www.securityweek.com/category/ics-ot/
+                  - title: The Hacker News (OT)
+                    url: https://thehackernews.com/search/label/Operational%20Technology
+                  - title: OT.today
+                    url: https://www.ot.today/
+                  - title: Manufacturing.net
+                    url: https://www.manufacturing.net/
+                  - title: Dark Reading ICS/OT
+                    url: https://www.darkreading.com/ics-ot-security
+                  - title: Rockwell case studies
+                    url: https://www.rockwellautomation.com/en-us/company/news/case-studies.html
+              - title: Alerts and advisories
+                links:
+                  - title: CISA Known Exploited Vulnerabilities
+                    url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+                  - title: CISA
+                    url: https://www.cisa.gov/news-events/cybersecurity-advisories
+                  - title: SANS ISC
+                    url: https://isc.sans.edu/
+                  - title: National Vulnerability Database
+                    url: https://nvd.nist.gov/
+              - title: NIST
+                links:
+                  - title: NIST News
+                    url: https://www.nist.gov/news-events/news
+                  - title: Cybersecurity Insights
+                    url: https://www.nist.gov/blogs/cybersecurity-insights
+              - title: Community
+                links:
+                  - title: Lobsters security
+                    url: https://lobste.rs/t/security
+                  - title: r/netsec
+                    url: https://www.reddit.com/r/netsec/
+                  - title: r/cybersecurity
+                    url: https://www.reddit.com/r/cybersecurity/
+                  - title: IT Security Guru
+                    url: https://www.itsecurityguru.org/
+              - title: Built with
+                links:
+                  - title: Glance
+                    url: https://github.com/glanceapp/glance
+                  - title: GitHub Actions and Pages
+                    url: https://github.com/alex-cantor/news
+                  - title: IBM Plex Sans
+                    url: https://fonts.google.com/specimen/IBM+Plex+Sans

@@ -15,7 +15,7 @@ import urllib.parse
 import urllib.request
 
 ROOT = pathlib.Path(__file__).resolve().parent
-MIN_ITEMS = 20  # per page; fewer means something broke, so keep the last good deploy
+MIN_ITEMS = 20  # on the news page; fewer means something broke, so keep the last good deploy
 
 HOME_URL = "https://acantor.me/"  # where the name in the header goes
 # Titles to leave out: promotions and podcast entries mixed into news feeds
@@ -152,8 +152,14 @@ def main():
             print(f"[{slug}] {items} items")
             for note in re.findall(r'notice-icon-\w+" title="([^"]*)"', content):
                 print(f"[{slug}] partial: {html.unescape(note)}")
-            if items < MIN_ITEMS:
+            if slug == slugs[0] and items < MIN_ITEMS:
                 sys.exit(f"[{slug}] only {items} items; not publishing")
+
+            if slug == "sources":
+                config = (ROOT / "glance.yml").read_text(encoding="utf-8")
+                for name in re.findall(r"^ *- url: .*\n *title: (.+)$", config, re.M):
+                    if f">{html.escape(name.strip())}</a>" not in content:
+                        print(f"::warning::{name.strip()} is missing from the Sources page in glance.yml")
 
             def soften(match):
                 print(f"[{slug}] widget failed: {html.unescape(match.group(1)).strip()}")

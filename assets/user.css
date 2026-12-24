@@ -6,3 +6,10 @@ body, button, input {
 .header-container { display: block; } /* Glance hides the header on phones */
 .logo { font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
 .logo:hover { color: var(--color-primary); }
+.suggest { margin-bottom: var(--widget-gap); font-size: var(--font-size-h3); }
+/* Phones: page links go on their own row under the name */
+@media (max-width: 600px) {
+    .header { flex-wrap: wrap; height: auto; row-gap: 0; }
+    .header .logo { width: 100%; border: 0; }
+    .header .desktop-navigation { height: var(--header-height); }
+}
