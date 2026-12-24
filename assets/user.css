@@ -1,0 +1,8 @@
+/* Match acantor.me: IBM Plex Sans on Shadow Grey */
+body, button, input {
+    font-family: "IBM Plex Sans", -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+/* Name in the header, linking to the main site */
+.header-container { display: block; } /* Glance hides the header on phones */
+.logo { font-size: 1.6rem; font-weight: 600; white-space: nowrap; }
+.logo:hover { color: var(--color-primary); }

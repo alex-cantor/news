@@ -1,0 +1,241 @@
+# Dashboard for news.acantor.me. Add, remove or move feeds here; pushing to main redeploys.
+# Option reference: https://github.com/glanceapp/glance/blob/main/docs/configuration.md
+
+server:
+  host: 127.0.0.1
+  port: ${GLANCE_PORT}
+  assets-path: ${ASSETS_PATH}
+
+document:
+  head: |
+    <meta name="description" content="Cybersecurity news, refreshed about every 15 minutes.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+
+branding:
+  app-name: News
+  logo-text: Alex Cantor # build.py links this to acantor.me
+  favicon-url: /assets/logo.png
+  app-background-color: "#161925"
+  custom-footer: |
+    <p>Updated <span data-dynamic-relative-time="${BUILD_TIME}"></span> ago &middot; <a href="https://acantor.me">acantor.me</a> &middot; Powered by <a href="https://github.com/glanceapp/glance" target="_blank" rel="noreferrer">Glance</a></p>
+
+theme:
+  background-color: 228 25 12
+  primary-color: 166 73 88
+  positive-color: 166 45 65
+  negative-color: 0 70 70
+  contrast-multiplier: 1.2
+  custom-css-file: /assets/user.css
+  disable-picker: true # the picker needs a live server
+
+pages:
+  - name: News
+    slug: news
+    columns:
+      - size: small
+        widgets:
+          - type: group
+            widgets:
+              - type: custom-api
+                title: Known exploited
+                title-url: https://www.cisa.gov/known-exploited-vulnerabilities-catalog
+                url: https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
+                template: |
+                  <ul class="list list-gap-14 collapsible-container" data-collapse-after="8">
+                  {{ range $i, $v := sortByString "dateAdded" "desc" (.JSON.Array "vulnerabilities") }}
+                  {{ if lt $i 20 }}
+                    <li>
+                      <a class="title size-title-dynamic color-primary-if-not-visited" href="https://nvd.nist.gov/vuln/detail/{{ $v.String "cveID" }}" target="_blank" rel="noreferrer" title="{{ $v.String "shortDescription" }}">{{ $v.String "vendorProject" }} {{ $v.String "product" | trimPrefix ($v.String "vendorProject") }}</a>
+                      <ul class="list-horizontal-text flex-nowrap">
+                        <li>{{ $v.String "cveID" }}</li>
+                        <li>added {{ $v.String "dateAdded" }}</li>
+                        {{ if eq ($v.String "knownRansomwareCampaignUse") "Known" }}<li class="color-negative">ransomware</li>{{ end }}
+                      </ul>
+                    </li>
+                  {{ end }}
+                  {{ end }}
+                  </ul>
+
+              - type: rss
+                title: Advisories
+                title-url: https://www.cisa.gov/news-events/cybersecurity-advisories
+                limit: 25
+                collapse-after: 8
+                feeds:
+                  - url: https://www.cisa.gov/cybersecurity-advisories/all.xml
+                    title: CISA
+
+          - type: rss
+            title: SANS Internet Storm Center
+            title-url: https://isc.sans.edu/
+            limit: 10
+            collapse-after: 4
+            feeds:
+              - url: https://isc.sans.edu/rssfeed_full.xml
+                title: SANS ISC
+
+      - size: full
+        widgets:
+          - type: group
+            widgets:
+              - type: rss
+                title: Headlines
+                style: detailed-list
+                limit: 50
+                collapse-after: 15
+                feeds:
+                  - url: https://www.bleepingcomputer.com/feed/
+                    title: BleepingComputer
+                    hide-categories: true
+                  - url: https://feeds.feedburner.com/TheHackersNews
+                    title: The Hacker News
+                    hide-categories: true
+                    limit: 12
+                  - url: https://www.securityweek.com/feed/
+                    title: SecurityWeek
+                    hide-categories: true
+                  - url: https://www.darkreading.com/rss.xml
+                    title: Dark Reading
+                    hide-categories: true
+                    limit: 12
+                  - url: https://cyberscoop.com/feed/
+                    title: CyberScoop
+                    hide-categories: true
+                  - url: https://www.theregister.com/security/headlines.atom
+                    title: The Register
+                    hide-categories: true
+                    limit: 12
+                  - url: https://krebsonsecurity.com/feed/
+                    title: Krebs on Security
+                    hide-categories: true
+                    limit: 5
+
+              - type: rss
+                title: Research
+                style: detailed-list
+                limit: 40
+                collapse-after: 15
+                feeds:
+                  - url: https://projectzero.google/feed.xml
+                    title: Project Zero
+                    hide-categories: true
+                  - url: https://feeds.feedburner.com/TrendMicroResearch
+                    title: Trend Micro
+                    hide-categories: true
+                    limit: 8
+                  - url: https://blog.talosintelligence.com/rss/
+                    title: Cisco Talos
+                    hide-categories: true
+                    limit: 8
+                  - url: https://unit42.paloaltonetworks.com/feed/
+                    title: Unit 42
+                    hide-categories: true
+                    limit: 8
+                  - url: https://feeds.feedburner.com/threatintelligence/pvexyqv7v0v
+                    title: Google Threat Intelligence
+                    hide-categories: true
+                    limit: 8
+                  - url: https://portswigger.net/research/rss
+                    title: PortSwigger Research
+                    hide-categories: true
+                    limit: 8
+                  - url: https://labs.watchtowr.com/rss/
+                    title: watchTowr Labs
+                    hide-categories: true
+                    limit: 8
+
+              - type: rss
+                title: Blogs and tech press
+                style: detailed-list
+                limit: 40
+                collapse-after: 15
+                feeds:
+                  - url: https://securityaffairs.com/feed
+                    title: Security Affairs
+                    hide-categories: true
+                  - url: https://grahamcluley.com/feed/
+                    title: Graham Cluley
+                    hide-categories: true
+                    limit: 10
+                  - url: https://www.zdnet.com/topic/security/rss.xml
+                    title: ZDNET Security
+                    hide-categories: true
+                    limit: 10
+                  - url: https://gizmodo.com/tag/security/feed
+                    title: Gizmodo Security
+                    hide-categories: true
+                    limit: 8
+                  - url: https://www.schneier.com/feed/atom/
+                    title: Schneier on Security
+                    hide-categories: true
+
+              - type: rss
+                title: OT
+                style: detailed-list
+                limit: 50
+                collapse-after: 15
+                feeds:
+                  - url: https://industrialcyber.co/feed/
+                    title: Industrial Cyber
+                    hide-categories: true
+                  - url: https://www.securityweek.com/category/ics-ot/feed/
+                    title: SecurityWeek ICS/OT
+                    hide-categories: true
+                  - url: https://thehackernews.com/feeds/posts/default/-/Operational%20Technology?alt=rss
+                    title: The Hacker News (OT)
+                    hide-categories: true
+                    limit: 10
+                  # build.py spreads these two through the list instead of letting them fill the top
+                  - url: https://www.ot.today/rss-feeds
+                    title: OT.today
+                    hide-categories: true
+                    hide-description: true
+                    limit: 10
+                  - url: https://www.manufacturing.net/__rss/website-scheduled-content.xml?input=%7B%22sectionAlias%22%3A%22home%22%7D
+                    title: Manufacturing.net
+                    hide-categories: true
+                    limit: 6
+
+      - size: small
+        widgets:
+          - type: lobsters
+            title: Lobsters security
+            tags: [security]
+            limit: 15
+            collapse-after: 6
+
+          - type: rss
+            title: NIST
+            title-url: https://www.nist.gov/
+            limit: 14
+            collapse-after: 5
+            feeds:
+              - url: https://www.nist.gov/news-events/news/rss.xml
+                title: NIST News
+                limit: 8
+              - url: https://www.nist.gov/blogs/cybersecurity-insights/rss.xml
+                title: Cybersecurity Insights
+                limit: 6
+
+          - type: bookmarks
+            title: Links # sites that block automated feed readers, plus saved articles
+            groups:
+              - links:
+                  - title: r/netsec
+                    url: https://www.reddit.com/r/netsec/
+                  - title: r/cybersecurity
+                    url: https://www.reddit.com/r/cybersecurity/
+                  - title: IT Security Guru
+                    url: https://www.itsecurityguru.org/
+              - title: OT
+                links:
+                  - title: Dark Reading ICS/OT
+                    url: https://www.darkreading.com/ics-ot-security
+                  - title: Rockwell case studies
+                    url: https://www.rockwellautomation.com/en-us/company/news/case-studies.html
+                  - title: "Saved: NIST's updated OT security guide"
+                    url: https://www.securityweek.com/ot-security-guidance-nist-drafts-updated-guide-cisa-fbi-advise-on-ics-integrators/
+                  - title: "Saved: Rockwell, utility improves cyber OT"
+                    url: https://www.rockwellautomation.com/en-us/company/news/case-studies/utility-improves-cyber-ot.html

@@ -1,0 +1,48 @@
+name: Refresh news
+
+on:
+  push:
+    branches: [main]
+  schedule:
+    - cron: "7,22,37,52 * * * *" # every 15 minutes, off the busy top of the hour
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      GLANCE_VERSION: v0.8.8
+      GLANCE_SHA256: 396b1ee30337afd5cac8d2e744dd449674d9691156536363096c1b92d96b291b
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Download Glance
+        run: |
+          curl -fsSL --retry 3 -o glance.tar.gz "https://github.com/glanceapp/glance/releases/download/${GLANCE_VERSION}/glance-linux-amd64.tar.gz"
+          echo "${GLANCE_SHA256}  glance.tar.gz" | sha256sum -c -
+          mkdir -p bin && tar -xzf glance.tar.gz -C bin
+
+      - name: Build snapshot
+        run: python3 build.py bin/glance dist
+
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: dist
+
+      - id: deployment
+        uses: actions/deploy-pages@v4
